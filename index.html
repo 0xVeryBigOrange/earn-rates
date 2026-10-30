@@ -1,0 +1,366 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交易所活期理财收益对比 · 币安/OKX/Bybit/Bitget/Gate/Hyperliquid/Coinbase/Kraken · 很大很大的橙子</title>
+<meta name="description" content="实时对比币安、OKX、Bybit、Bitget、Gate、Hyperliquid、Coinbase、Kraken 活期理财年化：USDT、USDC 等稳定币及 BTC、ETH、SOL。按金额计算分档混合年化与每日收益，数据来自官方 API。">
+<meta name="theme-color" content="#0b0e14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website"><meta property="og:site_name" content="很大很大的橙子 · 活期理财看板">
+<meta property="og:title" content="友商一出事，理财就加息 · 交易所活期理财收益对比">
+<meta property="og:description" content="币安 / OKX / Bybit / Bitget / Gate / Hyperliquid / Coinbase / Kraken 活期年化实时对比，含分档、奖励与每日收益计算。">
+<meta property="og:url" content="https://0xverybigorange.github.io/earn-rates/">
+<meta property="og:image" content="https://0xverybigorange.github.io/earn-rates/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@0xVeryBigOrange">
+<meta name="twitter:title" content="友商一出事，理财就加息 · 交易所活期理财收益对比"><meta name="twitter:description" content="八大平台活期年化实时对比，按金额算分档收益。">
+<meta name="twitter:image" content="https://0xverybigorange.github.io/earn-rates/og.png">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png"><link rel="preconnect" href="https://x.com">
+<style>
+:root{--bg:#0b0e14;--card:#141925;--line:#232a3a;--txt:#e6e9f0;--mut:#8a93a6;--acc:#ff9f1c;--good:#20d38a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#2a1a05 0,transparent 60%),var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 14px 48px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+header img{width:56px;height:56px;border-radius:50%;border:2px solid var(--acc);box-shadow:0 0 20px #ff9f1c55}
+.who b{font-size:19px;display:block}.who a{color:var(--acc);text-decoration:none;font-size:14px}
+.xbtn{margin-left:auto;display:flex;align-items:center;gap:8px;background:#000;border:1px solid #333;color:#fff;padding:8px 15px;border-radius:999px;text-decoration:none;font-size:14px}
+h1{font-size:24px;margin:2px 0 6px}.sub{color:var(--mut);font-size:13px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);display:inline-block;box-shadow:0 0 8px var(--good);animation:p 2s infinite}@keyframes p{50%{opacity:.3}}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.tabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.tabs button{background:none;border:0;color:var(--mut);padding:8px 16px;border-radius:9px;font-size:14px;cursor:pointer}.tabs button.on{background:var(--acc);color:#000;font-weight:700}
+.tg{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:8px 12px;border-radius:12px;cursor:pointer}
+.sum{background:linear-gradient(135deg,#1b2233,#141925);border:1px solid #2c3550;border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.sum h3{margin:0 0 10px;font-size:15px}.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.si{background:#0f131c;border-radius:10px;padding:9px 11px;font-size:12.5px}.si b{font-size:15px}.si .g{color:var(--good);font-weight:700;font-size:17px}.si .ex{color:var(--acc)}.si .m{color:var(--mut);font-size:11.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.ch b{font-size:18px}
+.amt{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.amt input{width:110px;background:#0f131c;border:1px solid #2c3550;color:var(--txt);border-radius:8px;padding:6px 8px;font-size:14px;text-align:right}
+.row{padding:8px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.rt{display:flex;align-items:center;gap:8px}.rk{width:20px;height:20px;border-radius:50%;background:#232a3a;font-size:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.row.top .rk{background:var(--good);color:#000;font-weight:700}
+.en{font-weight:600;min-width:62px}.bw{flex:1;height:8px;background:#0f131c;border-radius:6px;overflow:hidden}.bf{height:100%;background:linear-gradient(90deg,#ff9f1c,#20d38a);border-radius:6px}
+.pv{font-weight:700;font-size:15px;min-width:64px;text-align:right}.row.top .pv{color:var(--good)}
+.rs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 0 28px;font-size:11.5px;color:var(--mut);align-items:center}
+.tag{font-size:10.5px;padding:1px 6px;border-radius:6px;border:1px solid}.fl{color:#7cc4ff;border-color:#2f5577}.fx{color:#ffcf7a;border-color:#6b5222}.nu{color:#ff8fa3;border-color:#6b2a3a}
+details{margin:5px 0 0 28px;font-size:11.5px}summary{color:var(--mut);cursor:pointer}
+.st{color:var(--acc);margin-top:5px}.lad{list-style:none;margin:3px 0;padding:0}.lad li{display:flex;justify-content:space-between;gap:8px;padding:2px 6px;border-radius:5px;background:#0f131c;margin-top:2px}.lad .x{background:none;color:var(--acc);font-size:10.5px}
+.meta{color:var(--mut);margin-top:4px;line-height:1.5}.src{color:#5d667a;margin-top:4px;word-break:break-all}
+.na{font-size:11.5px;color:#5d667a;margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.err{background:#2a1418;border:1px solid #4a2028;color:#f2a7ad;border-radius:10px;padding:10px 14px;font-size:13px;margin-top:8px}
+footer{color:var(--mut);font-size:12px;margin-top:20px;line-height:1.7}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.xbtn{margin-left:0}h1{font-size:20px}.amt{margin-left:0;width:100%}.amt input{flex:1}}
+.slogan{margin:0 0 18px;padding:18px 14px;border-radius:18px;text-align:center;background:linear-gradient(135deg,#2a1505,#3a1d06 50%,#1a1206);border:1px solid #ff9f1c66;box-shadow:0 0 40px #ff9f1c33,inset 0 0 30px #ff9f1c1a}.slogan span{font-size:clamp(26px,6vw,46px);font-weight:900;letter-spacing:.08em;background:linear-gradient(90deg,#ffd166,#ff9f1c,#ff6b35);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 30px #ff9f1c44}
+.req{font-size:10.5px;color:#ffcf7a}.row .req{margin:2px 0 0 28px}.chg{font-size:11px;margin-left:4px}.up{color:var(--good)}.dn{color:#ff6b6b}.stale{font-size:10.5px;color:#ffcf7a;border:1px solid #6b5222;border-radius:6px;padding:0 5px}
+.en a{color:inherit;text-decoration:none;border-bottom:1px dotted #5d667a}.en a:hover{color:var(--acc)}
+.disc{background:#141925;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:18px;font-size:12.5px;color:#c9cfdb;line-height:1.7}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.sr{position:absolute;left:-9999px}
+
+.mainnav{display:flex;gap:6px;margin:0 0 18px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.mainnav a{flex:1;text-align:center;padding:11px 12px;border-radius:10px;color:var(--mut);text-decoration:none;font-weight:700;font-size:15px}
+.mainnav a.on{background:var(--acc);color:#000}
+#structuredView[hidden],#flexView[hidden]{display:none!important}
+#structuredView h2{font-size:17px;margin:20px 0 10px}#structuredView h3{font-size:15px;margin:0 0 10px}
+#structuredView .sp-note{color:var(--mut);font-size:12.5px;line-height:1.7;margin:8px 0}
+#structuredView .sp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#structuredView .sp-grid.six{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:9px}
+#structuredView .sp-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px;min-width:0}
+#structuredView button.sp-card{text-align:left;color:inherit;font:inherit;cursor:pointer}
+#structuredView button.sp-card:hover{border-color:var(--acc)}
+#structuredView .sp-label{font-size:12px;color:var(--mut);margin-bottom:6px}
+#structuredView .sp-ex{color:var(--acc);font-weight:700}
+#structuredView .sp-rate{color:var(--good);font-size:21px;font-weight:750;margin:3px 0}
+#structuredView .sp-small{font-size:11.5px;color:var(--mut);line-height:1.6}
+#structuredView .sp-sub{display:flex;gap:6px;overflow-x:auto;padding:4px;margin:18px 0 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+#structuredView .sp-sub button,#structuredView .sp-chip{white-space:nowrap;background:none;border:0;color:var(--mut);padding:8px 13px;border-radius:8px;font-size:13px;cursor:pointer}
+#structuredView .sp-sub button.on,#structuredView .sp-chip.on{background:var(--acc);color:#000;font-weight:700}
+#structuredView .sp-filters{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 13px;margin-bottom:16px}
+#structuredView .sp-filter{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:4px 0}
+#structuredView .sp-filter>span{width:78px;flex:none;color:var(--mut);font-size:12px}
+#structuredView .sp-chip{padding:5px 10px;background:#0f131c;border:1px solid var(--line)}
+#structuredView .sp-chip.on{background:var(--acc);border-color:var(--acc)}
+#structuredView .sp-rank{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:16px}
+#structuredView .sp-rank.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#structuredView .sp-rank .win{border-color:#20d38a;background:linear-gradient(160deg,#10271f,#141925)}
+#structuredView .sp-bar{height:6px;background:#0f131c;border-radius:8px;overflow:hidden;margin:8px 0}
+#structuredView .sp-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff9f1c,#20d38a)}
+#structuredView .sp-best{display:inline-block;background:var(--good);color:#06150e;font-size:10.5px;font-weight:800;border-radius:5px;padding:1px 6px;margin-left:4px;white-space:nowrap}
+#structuredView .sp-vip{display:inline-block;color:#ffcf7a;border:1px solid #6b5222;font-size:10.5px;border-radius:5px;padding:0 5px;margin-left:4px;white-space:nowrap}
+#structuredView .sp-table{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:13px;margin-bottom:12px}
+#structuredView table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap}
+#structuredView th,#structuredView td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line)}
+#structuredView th{color:var(--mut);font-weight:500;background:#10141e}
+#structuredView th[data-sort]{cursor:pointer;user-select:none}
+#structuredView tr:last-child td{border-bottom:0}
+#structuredView td.good{color:var(--good);font-weight:700}
+#structuredView a{color:var(--acc)}
+#structuredView .sp-empty{padding:18px;text-align:center;color:var(--mut);font-size:13px}
+#structuredView .sp-more{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:8px 14px;cursor:pointer}
+@media(max-width:900px){#structuredView .sp-rank{grid-template-columns:repeat(2,minmax(0,1fr))}#structuredView .sp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#structuredView .sp-grid.six{grid-template-columns:repeat(2,minmax(0,1fr))}#structuredView .sp-filter>span{width:100%;margin-top:3px}#structuredView .sp-rate{font-size:18px}#structuredView .sp-card{padding:10px}}
+</style></head><body><div class="wrap">
+<div class="slogan" role="banner"><span>友商一出事，理财就加息</span></div>
+<header><img src="avatar.jpg" alt="很大很大的橙子 的 X 头像" width="56" height="56"><div class="who"><b>很大很大的橙子</b><a href="https://x.com/0xVeryBigOrange" target="_blank" rel="noopener">@0xVeryBigOrange</a></div>
+<a class="xbtn" href="https://x.com/0xVeryBigOrange" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>在 X 上关注</a></header>
+<nav class="mainnav" aria-label="理财类型"><a id="navFlex" href="#" class="on" aria-selected="true">活期理财</a><a id="navStructured" href="#structured" aria-selected="false">结构化产品</a></nav>
+<div id="flexView">
+<h1>🍊 交易所活期理财收益对比</h1>
+<div class="sub"><span><span class="dot"></span> 实时 · 每 60 秒刷新</span><span>最后更新：<b id="u">加载中…</b></span></div>
+<div class="bar"><div class="tabs"><button data-t="stable" class="on">稳定币</button><button data-t="major">主流币</button><button data-t="all">全部</button></div>
+<label class="tg"><input type="checkbox" id="nu"> 计入新用户专享奖励</label><label class="tg"><input type="checkbox" id="vip" checked> 计入 VIP 专享产品</label><label class="tg"><input type="checkbox" id="vlt"> 计入 HLP 金库（有风险）</label></div>
+<div class="sum"><h3>🏆 每个币种最佳去处（按你输入的金额，混合年化）</h3><div class="sg" id="sum"></div></div>
+<div class="grid" id="g"></div><div id="e"></div>
+<div class="disc" role="note"><b>📖 利率口径说明</b><br>
+• 所有数字均为<b>年化单利（APR）</b>，未计复利：币安 latestAnnualPercentageRate、Bybit estimateApr、Bitget currentApy、OKX estRate、Gate est_rate、Hyperliquid supplyYearlyRate 均为交易所/协议直接给出的年化值。按日/按小时派息再复投时实际收益略高（5% APR 按日复利 ≈ 5.13%）。<br>
+• <b>实时浮动</b>：OKX、Gate 为借贷市场按小时撮合的预估年化，Hyperliquid 随资金利用率实时变化（可在数分钟内大幅波动），均非承诺利率；币安/Bybit/Bitget 为交易所设定、可随时调整。<br>
+• <b>分档与上限</b>：按你的金额逐档计算；Bitget 每个产品有总额上限，超出不计息；Bybit 链上赚币有最低申购额，未达最低额不计。<br>
+• <b>其他币种发放</b>：Gate 小额档的额外奖励以 GT 发放，GT 价格波动会影响实际收益。<b>自动兑换</b>：Bybit 链上赚币 #12 会把 USDC 换成 USDe 投入。<br>
+• <b>起息/赎回</b>：Bitget 活期 T+1 起息（API 显示次日 08:00 起息）；Hyperliquid HLP 存入后有锁定期；OKX/Gate 赎回需等借出资金归还，可能有延迟。<br>
+• <b>资格与地区</b>：新用户专享默认不计入；VIP 产品默认计入（可取消勾选）；部分产品可能按账户显示不同利率（见 Bitget 说明）。各平台对新加坡等地区居民有服务限制，以各交易所用户协议为准，本页不判断你的资格。</div>
+<div class="disc" role="note"><b>⚠️ 免责声明</b>：本页仅为信息聚合，<b>不构成任何投资建议</b>。活期利率随市场与交易所政策随时变化，分档、奖励、新用户/VIP 资格、地区限制等以各交易所官网与账户内显示为准；加密资产存在平台与市场风险，请自行判断。</div>
+</div>
+<section id="structuredView" hidden><h1>🧩 交易所结构化产品收益对比</h1><div id="spBody"></div></section>
+<footer>数据优先级：交易所官方 API（币安、Bitget 使用只读签名 API；OKX、Bybit、Gate、Hyperliquid 使用公开 API；Coinbase、Kraken 无公开理财 API，抓取官网页面；Hyperliquid 为链上借贷/金库，非交易所活期理财）→ 仅在 API 不提供的字段（OKX 官网标价、Gate 额外奖励分档）使用官网接口抓取。混合年化 = 按分档逐档计算你的金额后的综合年化；有上限的产品超出部分按 0 计；同一交易所多个产品取对你金额最优者。▲▼ 为基础利率相对上一期的变化。标签：<span class="tag fl">浮动</span> 随市场/交易所调整；<span class="tag fx">设定</span> 交易所公布的分档/奖励；<span class="tag nu">新用户</span> 默认不计入，<span class="tag nu">VIP</span> 默认计入。“数据延迟”表示该交易所最新抓取失败、显示的是最近一次成功数据。每条数据在“详情”中注明来源与抓取时间（新加坡时间）。由 <a href="https://x.com/0xVeryBigOrange" target="_blank" rel="noopener" style="color:var(--acc)">@0xVeryBigOrange</a> 制作。</footer>
+</div><script>
+const STABLE=["USDT","USDC","USDE","USD1","U","RLUSD","USDG","OKUSD"],MAJOR=["BTC","ETH","SOL"];
+const DEF={USDT:10000,USDC:10000,U:10000,BTC:1,ETH:10,SOL:100};const SMALL={BTC:0.001,ETH:0.05,SOL:1};const amt={};let D=null,tab="stable";
+const ESC={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+// every string in data.json comes partly from scraped exchange pages: escape once on load so nothing can inject HTML
+function escDeep(v){if(typeof v=='string')return v.replace(/[&<>"']/g,m=>ESC[m]);if(Array.isArray(v))return v.map(escDeep);if(v&&typeof v=='object'){const o={};for(const k of Object.keys(v))o[escDeep(k)]=escDeep(v[k]);return o}return v}
+const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(u||'')?u:'#';
+const fmt=(x,d=2)=>x>=100?x.toLocaleString('zh-CN',{maximumFractionDigits:2}):(+x).toFixed(x<1?Math.min(6,d+3):d).replace(/\.?0+$/,'');
+function earn(l,A){if(l.min&&A<l.min)return 0;let e=0;for(const[mn,mx,r]of l.tiers){const hi=mx==null?A:Math.min(A,mx);if(hi>mn)e+=(hi-mn)*r/100}return e}
+function evalEx(o,A,nu){let best=null;for(const l of o.ladders){if(l.newuser&&!nu)continue;if(l.exp&&Date.now()>l.exp)continue;if(l.vip&&!document.getElementById('vip').checked)continue;if(l.vault&&!document.getElementById('vlt').checked)continue;const e=earn(l,A);if(!best||e>best.e)best={e,l}}
+ if(!best)return null;const cap=best.l.capped?best.l.tiers[best.l.tiers.length-1][1]:null;return{apy:A?best.e/A*100:0,year:best.e,day:best.e/365,lad:best.l,over:cap!=null&&A>cap?cap:null}}
+function kindTag(o,l){const np=l.noprotect?'<span class="tag nu">不保本</span>':'';if(l.newuser)return np+'<span class="tag nu">新用户专享</span>';if(l.tag)return np+`<span class="tag ${l.vip?'nu':'fx'}">${l.tag}</span>`;if(l.vip)return np+'<span class="tag nu">VIP 专享</span>';if(l.vault)return np+'<span class="tag nu">金库·有风险</span>';if(l.onchain)return np+'<span class="tag fl">链上赚币·浮动</span>';const k=o.kind||'';return np+(k.includes('浮动')?`<span class="tag fl">${k}</span>`:`<span class="tag fx">${k}</span>`)}
+function chg(o){if(o.prev==null||o.prev==o.apy)return'';const d=o.apy-o.prev;return`<span class="chg ${d>0?'up':'dn'}" title="基础利率 vs ${o.prev_src||'上一期'} ${o.prev}%">${d>0?'▲':'▼'} 基础 ${Math.abs(d).toFixed(2)}%</span>`}
+function details(o){let h='<details><summary>详情 · 分档 · 来源</summary>';for(const s of o.sections){h+=`<div class="st">${s.title}</div><ul class="lad">`+s.rows.map(t=>`<li><span>${t[0]}</span><b>${t[1]}%</b></li>`+(t[2]?`<li class="x">${t[2]}</li>`:'')).join('')+'</ul>'}
+ h+=`<div class="meta">${o.label}：${o.apy}%<br>${o.meta.map(m=>'· '+m).join('<br>')}</div><div class="src">来源：${o.src}<br>抓取：${o.fetched}（新加坡时间）</div></details>`;return h}
+function rank(c,AO){const A=AO??amt[c]??DEF[c]??1000,nu=document.getElementById('nu').checked,res=[],na=[];
+ for(const x of D.exchanges){if(D.errors[x]){na.push(x+'（接口错误）');continue}const o=D.data[x]&&D.data[x][c];if(!o){na.push(x);continue}const r=evalEx(o,A,nu);if(r)res.push({x,o,...r});else na.push(x+'（仅新用户/VIP 产品）')}
+ res.sort((a,b)=>b.apy-a.apy);return{A,res,na}}
+function cardBody(c){const{A,res,na}=rank(c);const mx=Math.max(...res.map(r=>r.apy),0.0001);
+ return res.map((r,i)=>`<div class="row ${i==0?'top':''}"><div class="rt"><span class="rk">${i+1}</span><span class="en"><a href="${safeUrl((D.links||{})[r.x])}" target="_blank" rel="noopener" title="前往 ${r.x} 理财页">${r.x}</a></span><div class="bw"><div class="bf" style="width:${Math.max(2,r.apy/mx*100)}%"></div></div><span class="pv">${fmt(r.apy,3)}%</span></div>${r.lad.req?`<div class="req">⚠ ${r.lad.req}才有此收益</div>`:''}
+ <div class="rs">${kindTag(r.o,r.lad)}${chg(r.o)}${D.stale&&D.stale[r.x]?`<span class="stale" title="${D.stale[r.x]}">数据延迟</span>`:''}<span>日收益 ≈ ${fmt(r.day,4)} ${c}</span><span>年收益 ≈ ${fmt(r.year,4)} ${c}</span>${r.over!=null?`<span style="color:#f2a7ad">超出上限 ${fmt(r.over)} 部分不计息</span>`:''}${r.o.ladders.length>1?`<span>采用：${r.lad.name}</span>`:''}</div>${details(r.o)}</div>`).join('')
+ +(na.length?`<div class="na">无活期产品/不可用：${na.join('、')}</div>`:'')}
+function coinsNow(){return D.coins.filter(c=>D.exchanges.some(x=>D.data[x]&&D.data[x][c])).filter(c=>tab=='all'||(tab=='stable'?STABLE:MAJOR).includes(c))}
+function summary(){document.getElementById('sum').innerHTML=coinsNow().map(c=>{const{A,res}=rank(c);if(!res.length)return'';const b=res[0];
+ return`<div class="si"><b>${c}</b> <span class="m">${fmt(A)} ${c}</span><br><span class="ex">${b.x}</span> <span class="g">${fmt(b.apy,3)}%</span>${b.lad.req?` <span class="req">${b.lad.req}</span>`:''}<br><span class="m">日 ≈ ${fmt(b.day,4)} · 年 ≈ ${fmt(b.year,4)} ${c}${res[1]?` · 次选 ${res[1].x} ${fmt(res[1].apy,3)}%${res[1].lad.req?'（'+res[1].lad.req+'）':''}`:''}</span>${(()=>{const s=SMALL[c]??100,r=rank(c,s).res[0];return r&&r.x!=b.x?`<br><span class="m">小额 ${fmt(s)} ${c}：<span class="ex">${r.x}</span> <span class="g">${fmt(r.apy,3)}%</span>${r.lad.req?` <span class="req">${r.lad.req}</span>`:''}</span>`:''})()}</div>`}).join('')}
+function render(){if(!D)return;const g=document.getElementById('g');g.innerHTML=coinsNow().map(c=>`<div class="card"><div class="ch"><b>${c}</b>${STABLE.includes(c)?'<span class="tag fl">稳定币</span>':''}<label class="amt">金额 <input type="number" inputmode="decimal" aria-label="${c} 金额" min="0" step="any" data-c="${c}" value="${amt[c]??DEF[c]??1000}"> ${c}</label></div><div class="cb" id="cb-${c}">${cardBody(c)}</div></div>`).join('');
+ g.querySelectorAll('input').forEach(i=>i.addEventListener('input',e=>{const c=e.target.dataset.c;amt[c]=Math.max(0,+e.target.value||0);document.getElementById('cb-'+c).innerHTML=cardBody(c);summary()}));summary();
+ document.getElementById('e').innerHTML=Object.entries(D.errors).map(([k,v])=>`<div class="err">⚠️ ${k}：${v}</div>`).join('')}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');tab=b.dataset.t;render()});
+document.getElementById('nu').onchange=render;document.getElementById('vip').onchange=render;document.getElementById('vlt').onchange=render;
+async function load(){try{D=escDeep(await (await fetch(location.hostname.endsWith('github.io')?'data.json?t='+Date.now():'api',{cache:'no-store'})).json());document.getElementById('u').textContent=(D.updated||'首次抓取中…')+((D.updated_ts&&Date.now()/1000-D.updated_ts>600)?`（数据延迟：已 ${Math.round((Date.now()/1000-D.updated_ts)/60)} 分钟未更新，恢复后自动刷新）`:'');
+ if(window.renderStructured)window.renderStructured();const f=document.activeElement;if(f&&f.tagName=='INPUT'&&f.type=='number'){summary();return}render()}catch(e){document.getElementById('u').textContent='连接失败，重试中…'}}
+load();setInterval(load,60000)</script><!-- obo-nav --><script src="https://0xverybigorange.github.io/nav.js" defer></script><!-- /obo-nav -->
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const TERMS=[["all","全部"],["0","1–3天"],["1","4–7天"],["2","8–14天"],["3","15–30天"],["4","30天+"]];
+const OTMS=[["all","全部"],["0","0–2% 贴价"],["1","2–5%"],["2","5–10%"],["3","10%+"]];
+const SUBS=[["dual","双币理财"],["discount","折扣买币"],["shark","鲨鱼鳍"],["fcn","FCN"],["snowball","雪球"],["other","其他结构化"]];
+const LINKS={
+ dual:{Binance:"https://www.binance.com/zh-CN/dual-investment",OKX:"https://www.okx.com/zh-hans/earn/dual",Bybit:"https://www.bybit.com/en/earn/structured-product-intro/",Bitget:"https://www.bitget.com/zh-CN/finance/dual-investment",Gate:"https://www.gate.com/zh/earn/dual-currency-investment"},
+ discount:{Binance:"https://www.binance.com/zh-CN/earn/discount-buy",Bybit:"https://www.bybit.com/en/earn/structured-product-intro/"},
+ shark:{Bitget:"https://www.bitget.com/zh-CN/finance/shark-fin"},
+ fcn:{Bitget:"https://www.bitget.com/zh-CN/finance/wealth-management"}
+};
+let F={coin:"BTC",dir:0,term:"1",otm:"1",vip:true}, sub="dual", dc="all", dt="all", limit=100;
+let sorts={dual:["apr",-1],discount:["apr",-1],shark:["maxApr",-1],fcn:["apr",-1]};
+const num=(x,d=2)=>Number(x).toLocaleString("zh-CN",{minimumFractionDigits:0,maximumFractionDigits:d});
+const pc=x=>Number(x).toFixed(2)+"%";
+function tm(t,full=false){if(!t)return "—";const p=new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date(t*1000));const o={};p.forEach(x=>o[x.type]=x.value);return (full?o.year+"-":"")+o.month+"/"+o.day+" "+o.hour+":"+o.minute}
+const days=t=>Math.max(0,(t-Date.now()/1000)/86400);
+const daytxt=d=>d<1?(d*24).toFixed(1)+" 小时":d.toFixed(1)+" 天";
+const tb=d=>d<=3?0:d<=7?1:d<=14?2:d<=30?3:4;
+const ob=o=>o<0?-1:o<2?0:o<5?1:o<10?2:3;
+const vip=v=>v?'<span class="sp-vip">'+v+'</span>':"";
+const best=b=>b?'<span class="sp-best">最高</span>':"";
+function exlink(ex,kind){const u=(LINKS[kind]||{})[ex];return u?'<a href="'+safeUrl(u)+'" target="_blank" rel="noopener">'+ex+'</a>':ex}
+function top(rows,key="apr"){let b=null;for(const r of rows)if(!b||r[key]>b[key])b=r;return b}
+function S(){return D&&D.structured}
+function dualRows(){
+ const s=S();if(!s)return [];
+ return (s.dual||[]).filter(r=>r[4]>Date.now()/1000).map(r=>{
+  const coin=s.coins[r[1]],spot=s.spot[coin],d=days(r[4]);
+  const otm=spot?((r[2]===0?spot-r[3]:r[3]-spot)/spot*100):0;
+  return {ex:s.exchanges[r[0]],coin,dir:r[2],strike:r[3],expiry:r[4],apr:r[5],vip:r[6],days:d,otm};
+ });
+}
+function filtered(rows=dualRows(),coin=F.coin,dir=F.dir){
+ return rows.filter(r=>r.coin===coin&&r.dir===dir&&(F.vip||!r.vip)&&r.otm>=0&&
+ (F.term==="all"||tb(r.days)===+F.term)&&(F.otm==="all"||ob(r.otm)===+F.otm));
+}
+function chips(name,label,opts,val){return '<div class="sp-filter"><span>'+label+'</span>'+opts.map(([v,l])=>'<button class="sp-chip '+(String(val)===String(v)?'on':'')+'" data-filter="'+name+'" data-v="'+v+'" aria-pressed="'+(String(val)===String(v))+'">'+l+'</button>').join("")+'</div>'}
+function table(id,cols,rows,opts={}){
+ if(!rows.length)return '<div class="sp-table"><div class="sp-empty">当前条件下暂无数据</div></div>';
+ let a=rows.slice();const so=sorts[id];
+ if(so){const [k,dir]=so;a.sort((x,y)=>{const u=x[k],v=y[k];if(typeof u==="number"&&typeof v==="number")return (u-v)*dir;return String(u??"").localeCompare(String(v??""),"zh-CN")*dir})}
+ const max=opts.limit?opts.limit:a.length;
+ let h='<div class="sp-table"><table><thead><tr>'+cols.map(c=>'<th '+(id?'data-table="'+id+'" data-sort="'+c[0]+'" tabindex="0" aria-sort="'+(so&&so[0]===c[0]?(so[1]>0?'ascending':'descending'):'none')+'"':'')+'>'+c[1]+(so&&so[0]===c[0]?(so[1]>0?' ↑':' ↓'):'')+'</th>').join("")+'</tr></thead><tbody>';
+ h+=a.slice(0,max).map(r=>'<tr>'+cols.map(c=>'<td class="'+(c[3]||"")+'">'+c[2](r)+'</td>').join("")+'</tr>').join("");
+ h+='</tbody></table></div>';
+ if(a.length>max)h+='<button class="sp-more" data-more="1">显示更多（已显示 '+max+' / '+a.length+' 条）</button>';
+ return h;
+}
+function rankCards(exchanges,rows,kind,render){
+ const bs=exchanges.map(ex=>({ex,r:top(rows.filter(r=>r.ex===ex))}));
+ bs.sort((a,b)=>(b.r?b.r.apr:-Infinity)-(a.r?a.r.apr:-Infinity));
+ const mx=bs[0]&&bs[0].r?bs[0].r.apr:0;
+ return '<div class="sp-rank '+(exchanges.length===2?'two':'')+'">'+bs.map(({ex,r},i)=>{
+  if(!r)return '<div class="sp-card"><span class="sp-ex">'+exlink(ex,kind)+'</span><div class="sp-rate" style="color:var(--mut)">无</div><div class="sp-small">当前条件下无数据</div></div>';
+  return '<div class="sp-card '+(r.apr===mx?'win':'')+'"><span class="sp-ex">'+(i+1)+'. '+exlink(ex,kind)+'</span>'+best(r.apr===mx)+'<div class="sp-rate">'+pc(r.apr)+'</div><div>'+vip(r.vip)+'</div><div class="sp-bar"><i style="width:'+Math.max(2,mx>0?r.apr/mx*100:0)+'%"></i></div><div class="sp-small">'+render(r)+'</div></div>';
+ }).join("")+'</div>';
+}
+function overview(){
+ const s=S(),all=dualRows();
+ let h='<div class="sum"><h3>🏆 各产品最高收益擂台</h3><div class="sp-note">双币条件：'+TERMS.find(x=>x[0]===F.term)[1]+(F.term==="all"?"期限":"")+' · 距现价 '+OTMS.find(x=>x[0]===F.otm)[1]+' · '+(F.vip?"含 VIP":"仅普通用户")+'。可在下方双币理财中调整，点击卡片查看详情。</div><div class="sp-grid six">';
+ for(const c of s.coins)for(const d of [0,1]){
+  const r=top(filtered(all,c,d));
+  h+='<button class="sp-card" data-go="dual" data-coin="'+c+'" data-dir="'+d+'"><div class="sp-label">双币 · '+c+' · '+(d===0?"低买抄底":"高卖止盈")+'</div>'+
+  (r?'<div><span class="sp-ex">'+r.ex+'</span>'+vip(r.vip)+'</div><div class="sp-rate">'+pc(r.apr)+'</div><div class="sp-small">行权价 '+num(r.strike)+' · 距现价 '+pc(r.otm)+'<br>'+daytxt(r.days)+' · '+tm(r.expiry)+'</div>':'<div class="sp-small">当前条件下无数据</div>')+'</button>';
+ }
+ h+='</div><div class="sp-grid">';
+ const disc=top((s.discount||[]).filter(r=>r.expiry>Date.now()/1000&&(F.vip||!r.vip)));
+ const sh=top(s.shark||[],"maxApr"),fc=top((s.fcn||{}).quotes||[]),ar=top(s.arbitrage||[]);
+ const card=(go,label,r,rate,detail)=>'<button class="sp-card" data-go="'+go+'"><div class="sp-label">'+label+'</div>'+(r?'<div class="sp-ex">'+r.ex+'</div><div class="sp-rate">'+pc(rate)+'</div><div class="sp-small">'+detail+'</div>':'<div class="sp-small">暂无数据</div>')+'</button>';
+ h+=card("discount","折扣买币 · 最高敲出年化",disc,disc&&disc.apr,disc?disc.coin+' · 折价 '+pc(disc.discount)+' · '+daytxt(days(disc.expiry)):"");
+ h+=card("shark","鲨鱼鳍 · 最高年化",sh,sh&&sh.maxApr,sh?sh.coin+' · 申购 '+sh.invest+' · 保底 '+pc(sh.minApr):"");
+ h+=card("fcn","FCN · 最高定制报价",fc,fc&&fc.apr,fc?fc.coin+' · '+fc.months+' 个月 · 执行价 '+num(fc.strikePct)+'%':"");
+ h+=card("other","智能套利 · 当前年化",ar,ar&&ar.apr,ar?ar.coin+' · 近 30 天平均 '+pc(ar.avg30):"");
+ return h+'</div></div>';
+}
+function dualView(){
+ const s=S(),rows=filtered();
+ let h='<div class="sp-filters">'+chips("coin","币种",s.coins.map(c=>[c,c+" "+num(s.spot[c]||0)]),F.coin)+
+ chips("dir","方向",[["0","低买抄底"],["1","高卖止盈"]],F.dir)+chips("term","期限",TERMS,F.term)+chips("otm","距现价幅度",OTMS,F.otm)+
+ chips("vip","用户类型",[["1","含 VIP"],["0","仅普通用户"]],F.vip?"1":"0")+'</div>';
+ h+='<h2>同条件各交易所最高收益对比</h2>'+rankCards(s.exchanges,rows,"dual",r=>'行权价 <b>'+num(r.strike)+'</b><br>距现价 '+pc(r.otm)+' · '+daytxt(r.days)+'<br>到期 '+tm(r.expiry));
+ h+='<h2>明细对比 <span class="sp-small">'+rows.length+' 条精选档位 · 点击表头排序</span></h2>';
+ const mx=rows.length?Math.max(...rows.map(r=>r.apr)):null;
+ h+=table("dual",[
+ ["ex","交易所",r=>exlink(r.ex,"dual")+vip(r.vip)],
+ ["strike","行权价 (USDT)",r=>num(r.strike)],
+ ["otm","距现价",r=>pc(r.otm)],
+ ["days","剩余期限",r=>daytxt(r.days)],
+ ["expiry","到期时间",r=>tm(r.expiry)],
+ ["apr","年化收益",r=>pc(r.apr)+best(r.apr===mx),"good"]
+ ],rows,{limit});
+ h+='<p class="sp-note">仅比较以 USDT 计价的 BTC、ETH、SOL 双币产品。低买的距现价幅度 =（现价 − 行权价）/ 现价；高卖 =（行权价 − 现价）/ 现价，只保留价外档位。每个交易所在每个期限与距现价区间内保留普通、VIP 各自年化最高的一档。现价来源：'+(s.spotSource||"—")+'。Bybit、Gate 公布的是 APY，其余交易所为 APR，以各交易所口径为准。</p>';
+ return h;
+}
+function discountView(){
+ const s=S();
+ const rows=(s.discount||[]).filter(r=>r.expiry>Date.now()/1000&&(dc==="all"||r.coin===dc)&&(dt==="all"||tb(days(r.expiry))===+dt)&&(F.vip||!r.vip)).map(r=>({...r,days:days(r.expiry)}));
+ let h='<div class="sp-filters">'+chips("dc","币种",[["all","全部"],...s.coins.map(c=>[c,c])],dc)+chips("dt","期限",TERMS,dt)+chips("vip","用户类型",[["1","含 VIP"],["0","仅普通用户"]],F.vip?"1":"0")+'</div>';
+ h+='<h2>折扣买币 · Binance vs Bybit</h2>'+rankCards(["Binance","Bybit"],rows,"discount",r=>r.coin+' 买入价 <b>'+num(r.buy)+'</b> · 折价 '+pc(r.discount)+'<br>敲出价 '+num(r.ko)+' · '+daytxt(r.days)+'<br>到期 '+tm(r.expiry));
+ const deep=top(rows,"discount");
+ if(deep)h+='<p class="sp-note">当前条件下折价最深：<b style="color:var(--acc)">'+deep.ex+'</b> '+deep.coin+'，买入价 '+num(deep.buy)+'，较现价折价 '+pc(deep.discount)+'，敲出年化 '+pc(deep.apr)+'。</p>';
+ const mx=rows.length?Math.max(...rows.map(r=>r.apr)):null;
+ h+=table("discount",[
+ ["ex","交易所",r=>exlink(r.ex,"discount")+vip(r.vip)],["coin","币种",r=>r.coin],
+ ["buy","买入价",r=>num(r.buy)],["discount","较现价折价",r=>pc(r.discount)],["ko","敲出价",r=>num(r.ko)],
+ ["days","剩余期限",r=>daytxt(r.days)],["expiry","到期时间",r=>tm(r.expiry)],
+ ["apr","敲出年化 APR",r=>pc(r.apr)+best(r.apr===mx),"good"]
+ ],rows);
+ return h+'<p class="sp-note">敲出年化只适用于触发敲出等未成交情形，具体结算以交易所规则为准；折价更深不一定代表敲出年化更高。</p>';
+}
+function sharkView(){
+ const s=S(),rows=s.shark||[],mx=rows.length?Math.max(...rows.map(r=>r.maxApr)):null;
+ let h='<h2>鲨鱼鳍 · Bitget 在售产品</h2>';
+ if(rows.length){const r=top(rows,"maxApr");h+='<div class="sp-card" style="margin-bottom:12px"><div class="sp-label">当前最高年化</div><span class="sp-ex">Bitget</span>'+best(true)+'<div class="sp-rate">'+pc(r.maxApr)+'</div><div class="sp-small">'+r.coin+' · '+r.invest+' 申购 · 保底年化 '+pc(r.minApr)+' · '+r.days+' 天</div></div>';}
+ h+=table("shark",[
+ ["ex","交易所",r=>exlink(r.ex,"shark")],["coin","标的",r=>r.coin],["invest","申购币",r=>r.invest],
+ ["low","价格区间",r=>num(r.low)+' – '+num(r.high)],["minApr","保底年化",r=>pc(r.minApr)],
+ ["maxApr","最高年化",r=>pc(r.maxApr)+best(r.maxApr===mx),"good"],["days","期限",r=>r.days+" 天"],
+ ["expiry","到期时间",r=>tm(r.expiry)],["end","申购截止",r=>tm(r.end)]
+ ],rows);
+ return h+'<div class="disc"><b>其他交易所</b><br>OKX：当前公开理财页无在售鲨鱼鳍（曾于 2025-07-04 下线）。<br>Gate：官方结构化产品接口需要 Gate API Key，旧的结构性理财网页已下线。<br>Binance、Bybit：本次未发现公开在售的鲨鱼鳍产品。</div>';
+}
+function fcnView(){
+ const s=S(),f=s.fcn||{},rows=f.quotes||[],mx=rows.length?Math.max(...rows.map(r=>r.apr)):null;
+ let h='<h2>FCN 固定票息 · Bitget 定制报价</h2>';
+ h+=table("fcn",[
+ ["ex","交易所",r=>exlink(r.ex,"fcn")],["coin","挂钩标的",r=>r.coin+' <span class="sp-small">'+r.name+'</span>'],
+ ["months","期限",r=>r.months+" 个月"],["strikePct","执行价比例",r=>num(r.strikePct)+"%"],
+ ["apr","年化 APR",r=>(r.aprMin!==r.apr?pc(r.aprMin)+' – ':'')+pc(r.apr)+best(r.apr===mx),"good"]
+ ],rows);
+ h+='<p class="sp-note">以上为 Bitget 挂钩代币化美股的 FCN 参考报价，执行价比例相对于初始价格；实际成交票息以交易所确认为准。</p>';
+ if((f.products||[]).length){
+ h+='<h2>Bitget FCN 发行列表</h2>'+table("fcnp",[
+ ["name","产品",r=>r.name],["coin","标的",r=>r.coin],["months","期限",r=>r.months+" 个月"],
+ ["strikePct","执行价比例",r=>num(r.strikePct)+"%"],["apr","年化 APR",r=>pc(r.apr),"good"],
+ ["open","状态",r=>r.open?"可申购":"已售罄或申购结束"]
+ ],f.products);
+ }
+ return h+'<div class="disc"><b>其他交易所</b><br>OKX：FCN 仅限 VIP 场外定制，起投 100,000 USDT 或 1.5 BTC，无公开报价。<br>Binance、Bybit、Gate：未发现公开在售的 FCN 报价。</div>';
+}
+function snowView(){
+ const s=S();
+ return '<h2>雪球</h2><div class="sp-card"><b>目前未发现这五家交易所面向散户公开在售的雪球产品。</b><p class="sp-note">因此暂无法进行雪球收益对比。</p></div><div style="height:12px"></div>'+
+ table("snow",[["ex","交易所",r=>r.ex],["status","当前状态",r=>r.status]],s.snowball||[]);
+}
+function otherView(){
+ const s=S(),ar=s.arbitrage||[],mx=ar.length?Math.max(...ar.map(r=>r.apr)):null;
+ let h='<h2>Binance 智能套利</h2><p class="sp-note">通过现货与永续合约对冲赚取资金费率，收益浮动，无固定到期日。</p>';
+ h+=table("arb",[["coin","币种",r=>r.coin+"/"+r.quote],["apr","当前年化",r=>pc(r.apr)+best(r.apr===mx),"good"],["avg30","近 30 天平均",r=>pc(r.avg30)],["min30","近 30 天最低",r=>pc(r.min30)],["max30","近 30 天最高",r=>pc(r.max30)]],ar);
+ h+='<h2>Bybit 双赢 · 固定区间</h2><p class="sp-note">结算价突破区间时获得收益，否则可能损失本金。上下边界按抓取时的当前价格估算，实际边界以申购时为准。</p>';
+ h+=table("dw",[["coin","币种",r=>r.coin],["days","剩余期限",r=>daytxt(days(r.expiry))],["low","下边界",r=>num(r.low)],["high","上边界",r=>num(r.high)],["leverage","杠杆倍数",r=>num(r.leverage)+"×"],["expiry","到期时间",r=>tm(r.expiry)]],(s.doublewin||[]).filter(r=>r.expiry>Date.now()/1000));
+ h+='<h2>Bybit Smart Leverage</h2><p class="sp-note">固定期限的杠杆产品，可能损失全部本金；杠杆倍数不代表收益率。</p>';
+ h+=table("lv",[["coin","币种",r=>r.coin],["direction","方向",r=>r.direction==="Long"?"做多":r.direction==="Short"?"做空":r.direction],["leverage","杠杆倍数",r=>num(r.leverage)+"×"],["days","剩余期限",r=>daytxt(days(r.expiry))],["current","当前价",r=>num(r.current)],["breakeven","盈亏平衡价",r=>num(r.breakeven)],["expiry","到期时间",r=>tm(r.expiry)]],(s.leverage||[]).filter(r=>r.expiry>Date.now()/1000));
+ return h;
+}
+function draw(){
+ const root=$("structuredView");if(root.hidden)return;
+ const s=S();
+ if(!s){$("spBody").innerHTML='<div class="sp-empty">结构化产品数据正在抓取，请稍后刷新。</div>';return}
+ const st=Object.values(s.status||{}),bad=st.filter(x=>x.state!=="ok");
+ let h='<div class="sub" style="margin-bottom:14px"><span><span class="dot"></span> 结构化产品 · 每 5 分钟刷新</span><span>最后更新：<b>'+s.updated+'</b></span></div>';
+ if(bad.length)h+='<div class="err" style="margin:0 0 14px">'+bad.map(x=>x.name+'：'+(x.state==="stale"?"显示上次数据（"+tm(x.at)+"）":x.state==="loading"?"正在抓取":"暂时无法获取")).join("；")+'</div>';
+ h+=overview();
+ h+='<div class="sp-sub" role="tablist">'+SUBS.map(([k,l])=>'<button role="tab" aria-selected="'+(sub===k)+'" class="'+(sub===k?'on':'')+'" data-sub="'+k+'">'+l+'</button>').join("")+'</div><div id="spContent">';
+ h+=({dual:dualView,discount:discountView,shark:sharkView,fcn:fcnView,snowball:snowView,other:otherView}[sub])();
+ h+='</div><div class="disc" role="note"><b>⚠️ 风险提示</b>：结构化产品大多不保本，到期可能换成另一种币并承受价格损失；短期限产品的年化收益会被放大，请在相同期限和相近距现价幅度下比较。所有时间均为新加坡时间（UTC+8）。</div>';
+ h+='<div class="disc"><b>其他交易所</b><br>Kraken：Kraken Pro 有双币投资（BTC、ETH、USD，1–2 周），仅部分地区可用，需登录查看，未计入对比。<br>Coinbase、Hyperliquid：未发现原生的同类零售结构化产品。</div>';
+ h+='<details class="sp-note" style="margin-left:0"><summary>数据来源与更新时间</summary>'+st.map(x=>'<div>'+x.name+' · '+x.source+' · '+(x.at?tm(x.at,true):"—")+'</div>').join("")+'</details>';
+ $("spBody").innerHTML=h;
+}
+function route(){
+ const on=location.hash==="#structured"||location.hash.startsWith("#structured/");
+ $("structuredView").hidden=!on;$("flexView").hidden=on;
+ $("navFlex").classList.toggle("on",!on);$("navStructured").classList.toggle("on",on);
+ $("navFlex").setAttribute("aria-selected",String(!on));$("navStructured").setAttribute("aria-selected",String(on));
+ draw();
+}
+$("structuredView").addEventListener("click",e=>{
+ const t=e.target.closest("button,[data-sort]");if(!t)return;
+ if(t.dataset.filter){
+  const k=t.dataset.filter,v=t.dataset.v;
+  if(k==="dc")dc=v;else if(k==="dt")dt=v;else if(k==="vip")F.vip=v==="1";else if(k==="dir")F.dir=+v;else F[k]=v;
+  limit=100;draw();
+ }else if(t.dataset.sub){sub=t.dataset.sub;limit=100;draw()}
+ else if(t.dataset.go){
+  sub=t.dataset.go;limit=100;
+  if(sub==="dual"){F.coin=t.dataset.coin;F.dir=+t.dataset.dir}
+  if(sub==="discount"){dc="all";dt="all"}
+  draw();const el=document.querySelector("#structuredView .sp-sub");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+ }else if(t.dataset.sort){
+  const id=t.dataset.table,k=t.dataset.sort,cur=sorts[id];
+  sorts[id]=cur&&cur[0]===k?[k,-cur[1]]:[k,["ex","coin","invest","name","direction"].includes(k)?1:-1];draw();
+ }else if(t.dataset.more){limit+=100;draw()}
+});
+$("structuredView").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("th[data-sort]")){e.preventDefault();e.target.click()}});
+window.addEventListener("hashchange",route);
+[["navFlex","#"],["navStructured","#structured"]].forEach(([id,h])=>$(id).addEventListener("click",e=>{
+ if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ if(location.hash!==h){if(id==="navFlex")history.pushState(null,"",location.pathname+location.search);else history.pushState(null,"",h)}
+ route();window.scrollTo(0,0);
+}));
+window.addEventListener("popstate",route);
+window.renderStructured=()=>{try{draw()}catch(e){console.error(e);$("spBody").innerHTML='<div class="err">结构化产品暂时无法显示，请稍后刷新。</div>'}};
+route();
+})();
+</script>
+</body></html>
